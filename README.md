@@ -55,6 +55,22 @@ The included workflow runs daily at 9am UTC and uploads a `metrics.json` artifac
 
 You can also trigger it manually with a custom lookback window from the Actions tab.
 
+## Development, CI and Dependabot
+
+```bash
+pip install -e ".[dev]"
+ruff check .
+mypy
+pytest -q
+```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs `ruff check .`, `mypy` and `pytest -q --cov=devex_metrics` on
+Python 3.10, 3.12 and 3.13 for every push to `main` and every pull request. `ruff format --check .` (listed in
+[CONTRIBUTING](CONTRIBUTING.md)) is not part of CI.
+
+Dependabot (`.github/dependabot.yml`) checks pip and GitHub Actions weekly and waits 7 days after a release
+before proposing it (`cooldown`).
+
 ## DORA performance levels
 
 Based on the [2023 DORA State of DevOps Report](https://dora.dev/research/2023/dora-report/) benchmarks.
